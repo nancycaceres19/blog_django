@@ -7,18 +7,23 @@ Proyecto base de un blog web desarrollado con Django.
 Este repositorio contiene la estructura inicial de un proyecto Django para construir un blog.
 Incluye la configuración base del proyecto (`blog_project`) y una aplicación llamada `posts`.
 
+## Requisitos
+
+- Python 3.12 o superior
+- Git
+
 ## Instalación
 
 Clonar el repositorio:
 
 ```bash
-git clone URL_DEL_REPOSITORIO
+git clone https://github.com/nancycaceres19/blog_django.git
 ```
 
 Entrar a la carpeta del proyecto:
 
 ```bash
-cd NOMBRE_DEL_REPOSITORIO
+cd blog_django
 ```
 
 Crear el entorno virtual:
