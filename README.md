@@ -1,11 +1,12 @@
 # Blog Django
 
-Proyecto base de un blog web desarrollado con Django.
+Proyecto de un blog web desarrollado con Django.
 
 ## Descripción
 
-Este repositorio contiene la estructura inicial de un proyecto Django para construir un blog.
-Incluye la configuración base del proyecto (`blog_project`) y una aplicación llamada `posts`.
+Este repositorio contiene un proyecto Django (`blog_project`) con una aplicación llamada `posts`.
+Incluye templates con herencia, archivos estáticos (CSS) y un modelo `Post` guardado en SQLite,
+que se administra desde el panel de Django.
 
 ## Requisitos
 
@@ -52,14 +53,41 @@ Instalar las dependencias:
 pip install -r requirements.txt
 ```
 
+Crear la base de datos local:
+
+```bash
+python manage.py migrate
+```
+
 Ejecutar el servidor de desarrollo:
 
 ```bash
 python manage.py runserver
 ```
 
-Abrir en el navegador: http://127.0.0.1:8000/
+## Páginas del sitio
+
+- Inicio: http://127.0.0.1:8000/
+- Posts (lista dinámica desde la base de datos): http://127.0.0.1:8000/posts/
+- Acerca de: http://127.0.0.1:8000/acerca/
+
+## Panel de administración
+
+1. Crear un superusuario (solo la primera vez):
+
+```bash
+python manage.py createsuperuser
+```
+
+2. Con el servidor encendido, entrar a http://127.0.0.1:8000/admin/ e iniciar sesión.
+3. En la sección **Posts** hacer clic en **Agregar** para cargar publicaciones.
+4. Solo los posts con estado **Publicado** aparecen en la página `/posts/`.
+
+## Modelo Post
+
+Campos: `titulo`, `contenido`, `autor`, `fecha_creacion` (automática) y `estado`
+(borrador, publicado o archivado).
 
 ## Aplicaciones
 
-- **posts**: aplicación inicial para manejar las publicaciones del blog.
+- **posts**: aplicación para manejar las publicaciones del blog.
