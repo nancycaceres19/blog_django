@@ -3,12 +3,16 @@
 {% block content %}
 <section>
     <h2>Publicaciones</h2>
+    <p><a href="{% url 'crear_post' %}">+ Crear nuevo post</a></p>
 
     {% for post in posts %}
     <article class="post">
-        <h3>{{ post.titulo }}</h3>
+        {% if post.imagen %}
+            <img src="{{ post.imagen.url }}" alt="{{ post.titulo }}" class="imagen-post">
+        {% endif %}
+        <h3><a href="{% url 'detalle_post' post.pk %}">{{ post.titulo }}</a></h3>
         <p class="meta">Por {{ post.autor }} · {{ post.fecha_creacion|date:"d/m/Y" }}</p>
-        <p>{{ post.contenido }}</p>
+        <p>{{ post.contenido|truncatewords:30 }}</p>
     </article>
     {% empty %}
     <p>Todavía no hay publicaciones.</p>

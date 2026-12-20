@@ -4,9 +4,9 @@ Proyecto de un blog web desarrollado con Django.
 
 ## Descripción
 
-Este repositorio contiene un proyecto Django (`blog_project`) con una aplicación llamada `posts`.
-Incluye templates con herencia, archivos estáticos (CSS) y un modelo `Post` guardado en SQLite,
-que se administra desde el panel de Django.
+Proyecto Django (`blog_project`) con una app llamada `posts`. Incluye templates con herencia,
+archivos estáticos (CSS), un modelo `Post` en SQLite, panel de administración y un CRUD
+completo de posts con imágenes.
 
 ## Requisitos
 
@@ -15,21 +15,9 @@ que se administra desde el panel de Django.
 
 ## Instalación
 
-Clonar el repositorio:
-
 ```bash
 git clone https://github.com/nancycaceres19/blog_django.git
-```
-
-Entrar a la carpeta del proyecto:
-
-```bash
 cd blog_django
-```
-
-Crear el entorno virtual:
-
-```bash
 python -m venv venv
 ```
 
@@ -47,47 +35,42 @@ En Linux o macOS:
 source venv/bin/activate
 ```
 
-Instalar las dependencias:
+Instalar dependencias, crear la base de datos y ejecutar el servidor:
 
 ```bash
 pip install -r requirements.txt
-```
-
-Crear la base de datos local:
-
-```bash
 python manage.py migrate
-```
-
-Ejecutar el servidor de desarrollo:
-
-```bash
 python manage.py runserver
 ```
 
-## Páginas del sitio
+## Operaciones CRUD disponibles
 
-- Inicio: http://127.0.0.1:8000/
-- Posts (lista dinámica desde la base de datos): http://127.0.0.1:8000/posts/
-- Acerca de: http://127.0.0.1:8000/acerca/
+| Operación | URL |
+|---|---|
+| Listar posts | `/posts/` |
+| Ver detalle | `/posts/<id>/` |
+| Crear post | `/posts/crear/` |
+| Editar post | `/posts/<id>/editar/` |
+| Eliminar post (con confirmación) | `/posts/<id>/eliminar/` |
+
+## Manejo de imágenes
+
+- El modelo `Post` tiene un campo `imagen` (`ImageField`, opcional) que guarda los archivos en `media/posts/`.
+- En `settings.py` se definieron `MEDIA_URL = '/media/'` y `MEDIA_ROOT = BASE_DIR / 'media'`.
+- En `blog_project/urls.py` se sirven los archivos media en desarrollo.
+- `posts/forms.py` define `PostForm` (un `ModelForm`) y las vistas de crear y editar reciben `request.FILES`.
+- El formulario `post_form.html` usa `enctype="multipart/form-data"`.
+
+## Dependencia nueva
+
+Se instaló **Pillow** (necesaria para `ImageField`). Está en `requirements.txt`.
+
+## Cómo probar la carga de imágenes
+
+1. Ejecutar el servidor y entrar a http://127.0.0.1:8000/posts/crear/
+2. Completar el formulario, elegir una imagen y guardar.
+3. En la página de detalle se ve la imagen. También se puede cambiar desde **Editar**.
 
 ## Panel de administración
 
-1. Crear un superusuario (solo la primera vez):
-
-```bash
-python manage.py createsuperuser
-```
-
-2. Con el servidor encendido, entrar a http://127.0.0.1:8000/admin/ e iniciar sesión.
-3. En la sección **Posts** hacer clic en **Agregar** para cargar publicaciones.
-4. Solo los posts con estado **Publicado** aparecen en la página `/posts/`.
-
-## Modelo Post
-
-Campos: `titulo`, `contenido`, `autor`, `fecha_creacion` (automática) y `estado`
-(borrador, publicado o archivado).
-
-## Aplicaciones
-
-- **posts**: aplicación para manejar las publicaciones del blog.
+Crear un superusuario con `python manage.py createsuperuser` y entrar a http://127.0.0.1:8000/admin/.
